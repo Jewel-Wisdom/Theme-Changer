@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Switcher</title>
+    <style>
+        .body{
+           font-style: normal;
+           font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+           padding-top: 5px;
+        }
+        .light{
+            background-color: white;
+            color: black;
+        }
+        .dark{
+            background-color: black;
+            color: white;
+        }
+    </style>
+</head>
+<body class="light">
+    <h1>Theme Switcher</h1>
+    <p>Click the button below to change the theme (background-color)</p>
+    <button onclick="changetheme()">Change Theme</button>
+    <script>
+        function changetheme() {
+           var theme =localStorage.getItem("changetheme")
+           if (theme == "dark") {
+             localStorage.setItem("changetheme","light")
+             document.body.className="light"
+           } else {
+             localStorage.setItem("changetheme","dark")
+             document.body.className="dark"
+           }    
+        }
+    </script>
+</body>
+</html>
